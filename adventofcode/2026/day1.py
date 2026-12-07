@@ -46,15 +46,21 @@
 # Analyze your list of IDs. What do you get if you multiply together the three IDs which appear most often?
 #
 # To play, please identify yourself via one of these services:
+import math
 
 
-def solve(ids):
+def findCountingIds(numbers):
     countingIds = {}
-    for num in ids:
+    for num in numbers:
         if num in countingIds:
             countingIds[num] += 1
         else:
             countingIds[num] = 1
+    return countingIds
+
+
+def threeMostOften(ids):
+    countingIds = findCountingIds(ids)
     max_1_value = 0
     max_2_value = 0
     max_3_value = 0
@@ -76,6 +82,29 @@ def solve(ids):
     return max_1_value * max_2_value * max_3_value
 
 
+def threeLeastOften(ids):
+    countingIds = findCountingIds(ids)
+    min_1_value = 0
+    min_2_value = 0
+    min_3_value = 0
+    min_1_freq = math.inf
+    min_2_freq = math.inf
+    min_3_freq = math.inf
+    for key, freq in countingIds.items():
+        freq_max = max(min_1_freq, min_2_freq, min_3_freq)
+        if freq < freq_max:
+            if freq_max == min_1_freq:
+                min_1_value = key
+                min_1_freq = freq
+            elif freq_max == min_2_freq:
+                min_2_value = key
+                min_2_freq = freq
+            elif freq_max == min_3_freq:
+                min_3_value = key
+                min_3_freq = freq
+    return min_1_value * min_2_value * min_3_value
+
+
 numbers = []
 
 while True:
@@ -84,4 +113,5 @@ while True:
         break
     numbers.append(int(line.strip()))
 
-print(solve(numbers))
+print(threeMostOften(numbers))
+print(threeLeastOften(numbers))
